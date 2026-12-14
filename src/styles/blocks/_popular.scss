@@ -1,0 +1,239 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.popular {
+  padding-block: fluid(80, 50) fluid(100, 50);
+
+  &__container {
+    @include flex(column, flex-start, center);
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: fluid(50, 32);
+  }
+
+  &__subtitle {
+    display: block;
+    font-size: fluid(24, 16);
+    font-weight: 400;
+    line-height: 1.2;
+    color: $yellow-color;
+    margin-bottom: to-rem(8);
+  }
+
+  &__title {
+    font-size: fluid(32, 24);
+    font-weight: 800;
+    line-height: 1.2;
+    color: $dark-color;
+  }
+
+  &__list {
+    width: 100%;
+    @include grid(3, 20);
+    margin-bottom: fluid(50, 32);
+
+    @include respond-to("tablet") {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: to-rem(8);
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  &__btn {
+    padding: to-rem(16) to-rem(36);
+    height: to-rem(52);
+    color: $white-color;
+
+    @include hover {
+      background-color: $white-color;
+      color: $accent-color;
+      outline: to-rem(1) solid $accent-color;
+    }
+  }
+}
+
+.tour-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 380 / 500;
+  border-radius: to-rem(32);
+  overflow: hidden;
+  color: $white-color;
+
+  @include respond-to("tablet") {
+    flex: 0 0 to-rem(285);
+    aspect-ratio: 285 / 400;
+    border-radius: to-rem(24);
+    scroll-snap-align: start;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__rating {
+    position: absolute;
+    top: fluid(50, 24);
+    right: 0;
+    z-index: 1;
+    @include flex(row, center, center, to-rem(4));
+    padding: to-rem(4) to-rem(10);
+    border-radius: to-rem(4) 0 0 to-rem(4);
+    background: rgba(253, 253, 253, 0.4);
+    backdrop-filter: blur(to-rem(4));
+    font-size: to-rem(14);
+    font-weight: 700;
+    line-height: 1.29;
+    color: $dark-color;
+    transition: opacity 0.3s ease;
+
+    svg,
+    svg path {
+      fill: $yellow-color;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    @include flex(column, flex-start, stretch);
+    padding: to-rem(20) fluid(32, 20) fluid(32, 20);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(to-rem(6));
+    -webkit-backdrop-filter: blur(to-rem(6));
+    transform: translateY(calc(100% - to-rem(90)));
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      padding-top 0.45s ease;
+
+    @include respond-to("tablet") {
+      transform: translateY(calc(100% - to-rem(76)));
+      padding-top: to-rem(16);
+    }
+  }
+
+  &__head {
+    @include flex(row, space-between, center, to-rem(12));
+    min-height: to-rem(50);
+    flex-shrink: 0;
+  }
+
+  &__info {
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: fluid(24, 18);
+    font-weight: 700;
+    line-height: 1.2;
+    color: $white-color;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__caption {
+    font-size: to-rem(14);
+    font-weight: 400;
+    line-height: 1.29;
+    color: $white-color;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    @include respond-to("tablet") {
+      display: none;
+    }
+  }
+
+  &__price {
+    flex-shrink: 0;
+    padding: to-rem(8) to-rem(16);
+    border-radius: to-rem(4);
+    background: rgba(255, 255, 255, 0.3);
+    font-size: fluid(20, 16);
+    font-weight: 700;
+    line-height: 1.2;
+    color: $white-color;
+
+    @include respond-to("tablet") {
+      padding: to-rem(6) to-rem(12);
+    }
+  }
+
+  &__body {
+    @include flex(column, space-between, flex-start);
+    flex-grow: 1;
+    padding-top: fluid(38, 20);
+    opacity: 0;
+    transition: opacity 0.3s ease 0.1s;
+  }
+
+  &__desc {
+    font-size: fluid(16, 14);
+    font-weight: 400;
+    line-height: 1.5;
+    color: $white-color;
+    display: -webkit-box;
+    line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__btn {
+    padding: to-rem(12) to-rem(24);
+    height: to-rem(44);
+    font-size: to-rem(16);
+    color: $white-color;
+
+    @include hover {
+      background-color: $white-color;
+      color: $accent-color;
+    }
+  }
+
+  @include hover {
+    .tour-card__rating {
+      opacity: 0;
+    }
+
+    .tour-card__overlay {
+      transform: translateY(0);
+      padding-top: fluid(32, 20);
+    }
+
+    .tour-card__body {
+      opacity: 1;
+    }
+  }
+
+  &:focus-within,
+  &.is-open {
+    .tour-card__rating {
+      opacity: 0;
+    }
+
+    .tour-card__overlay {
+      transform: translateY(0);
+      padding-top: fluid(32, 20);
+    }
+
+    .tour-card__body {
+      opacity: 1;
+    }
+  }
+}

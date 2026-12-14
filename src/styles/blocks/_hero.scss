@@ -1,0 +1,300 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  background: url("../../assets/images/hero-bg.jpg") center / cover no-repeat;
+
+  &__container {
+    min-height: inherit;
+    padding-top: fluid(400, 130);
+    padding-bottom: fluid(82, 40);
+    @include flex(column, flex-end, flex-start);
+  }
+
+  &__content {
+    width: 100%;
+  }
+
+  &__title {
+    font-family: $second-family;
+    font-weight: 700;
+    font-size: fluid(50, 28);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: $text-color;
+    text-transform: uppercase;
+    margin-bottom: fluid(41, 24);
+  }
+}
+
+.search-form {
+  width: 100%;
+  padding: fluid(40, 20) fluid(42, 20);
+  border-radius: to-rem(10);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(to-rem(6));
+  -webkit-backdrop-filter: blur(to-rem(6));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: to-rem(24);
+  align-items: start;
+
+  @include respond-to("tablet") {
+    grid-template-columns: 1fr;
+    gap: to-rem(16);
+  }
+
+  &__group {
+    @include flex(column, flex-start, flex-start, to-rem(8));
+    width: 100%;
+  }
+
+  &__control {
+    position: relative;
+    width: 100%;
+  }
+
+  &__input {
+    width: 100%;
+    height: to-rem(52);
+    padding: to-rem(14) to-rem(40) to-rem(14) to-rem(16);
+    border: to-rem(1) solid $border-color;
+    border-radius: to-rem(8);
+    background-color: transparent;
+    color: $white-color;
+    font-size: to-rem(16);
+    font-weight: 700;
+    line-height: 1.5;
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+
+    &::placeholder {
+      color: $white-color;
+      opacity: 1;
+    }
+  }
+
+  &__control--date::after {
+    content: "";
+    position: absolute;
+    right: to-rem(16);
+    top: 50%;
+    transform: translateY(-50%);
+    width: to-rem(18);
+    height: to-rem(18);
+    background: url("/src/assets/icons/calendar.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  &__caption {
+    padding-left: to-rem(8);
+    font-size: to-rem(14);
+    font-weight: 400;
+    line-height: 1.5;
+    color: $white-color;
+  }
+
+  &__btn {
+    height: to-rem(52);
+    padding: to-rem(16) to-rem(36);
+    background-color: $white-color;
+    color: $accent-color;
+
+    @include hover {
+      background-color: $accent-color;
+      color: $white-color;
+    }
+
+    @include respond-to("tablet") {
+      width: 100%;
+    }
+  }
+}
+
+.custom-select {
+  position: relative;
+  width: 100%;
+
+  &__trigger {
+    position: relative;
+    width: 100%;
+    height: to-rem(52);
+    padding: to-rem(14) to-rem(40) to-rem(14) to-rem(16);
+    border: to-rem(1) solid $border-color;
+    border-radius: to-rem(8);
+    background-color: transparent;
+    color: $white-color;
+    font-size: to-rem(16);
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color $transition-duration ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: to-rem(16);
+      top: 50%;
+      width: to-rem(12);
+      height: to-rem(8);
+      background: url("/src/assets/icons/arrow-down.svg") center / contain
+        no-repeat;
+      transform: translateY(-50%);
+      transition: transform $transition-duration ease;
+    }
+
+    &:focus-visible {
+      outline: to-rem(2) solid $yellow-color;
+      outline-offset: to-rem(2);
+    }
+  }
+
+  &__value {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__list {
+    position: absolute;
+    top: calc(100% + to-rem(6));
+    left: 0;
+    width: 100%;
+    padding: to-rem(8) 0;
+    margin: 0;
+    list-style: none;
+    border-radius: to-rem(8);
+    background-color: $white-color;
+    box-shadow: 0 to-rem(10) to-rem(25) rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(to-rem(-8));
+    transition:
+      opacity $transition-duration ease,
+      transform $transition-duration ease,
+      visibility $transition-duration ease;
+    z-index: 20;
+  }
+
+  &__option {
+    padding: to-rem(10) to-rem(16);
+    font-size: to-rem(16);
+    font-weight: 400;
+    line-height: 1.4;
+    color: $dark-color;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    @include hover {
+      background-color: #f3f5f4;
+      color: $accent-color;
+    }
+
+    &.is-selected {
+      font-weight: 700;
+      color: $accent-color;
+      background-color: #f3f5f4;
+    }
+  }
+
+  &.is-open {
+    .custom-select__trigger {
+      border-color: $yellow-color;
+
+      &::after {
+        transform: translateY(-50%) rotate(180deg);
+      }
+    }
+
+    .custom-select__list {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+}
+
+.flatpickr-calendar {
+  font-family: inherit;
+  border-radius: to-rem(8);
+  border: none;
+  box-shadow: 0 to-rem(10) to-rem(25) rgba(0, 0, 0, 0.15);
+  margin-top: to-rem(6);
+
+  &::before,
+  &::after {
+    display: none;
+  }
+}
+
+.flatpickr-months {
+  padding: to-rem(8) to-rem(4) 0;
+
+  .flatpickr-month {
+    color: $dark-color;
+    fill: $dark-color;
+  }
+
+  .flatpickr-prev-month:hover svg,
+  .flatpickr-next-month:hover svg {
+    fill: $accent-color;
+  }
+}
+
+.flatpickr-current-month {
+  font-size: to-rem(15);
+  font-weight: 700;
+}
+
+span.flatpickr-weekday {
+  color: $dark-color;
+  font-weight: 600;
+  font-size: to-rem(13);
+}
+
+.flatpickr-day {
+  color: $dark-color;
+  border-radius: to-rem(6);
+
+  &:hover {
+    background: #f3f5f4;
+    border-color: #f3f5f4;
+  }
+
+  &.today {
+    border-color: $yellow-color;
+
+    &:hover {
+      background: $yellow-color;
+      color: $dark-color;
+    }
+  }
+
+  &.selected,
+  &.startRange,
+  &.endRange,
+  &.selected:hover,
+  &.startRange:hover,
+  &.endRange:hover {
+    background: $accent-color;
+    border-color: $accent-color;
+    color: $white-color;
+    font-weight: 700;
+  }
+
+  &.inRange {
+    background: #f3f5f4;
+    border-color: #f3f5f4;
+    box-shadow:
+      -5px 0 0 #f3f5f4,
+      5px 0 0 #f3f5f4;
+  }
+}

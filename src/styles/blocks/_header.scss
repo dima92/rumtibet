@@ -1,0 +1,194 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.btn {
+  @include flex(row, center, center, null, true);
+  height: to-rem(44);
+  padding: to-rem(12) to-rem(24);
+  border-radius: to-rem(4);
+  background-color: $accent-color;
+  color: $text-color;
+  font-size: to-rem(16);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform $transition-duration ease-in-out;
+
+  @include hover {
+    background-color: $white-color;
+    color: $accent-color;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding-top: to-rem(40);
+
+  @include respond-to("tablet") {
+    padding-top: to-rem(20);
+  }
+
+  &__container {
+    @include flex(row, space-between, center);
+  }
+
+  &__logo {
+    flex-shrink: 0;
+    margin-right: auto;
+
+    @include hover {
+      opacity: 0.8;
+    }
+  }
+
+  &__btn {
+    @include respond-to("tablet") {
+      display: none;
+    }
+  }
+
+  &__nav {
+    @include respond-to("tablet") {
+      height: 100dvh;
+      position: fixed;
+      inset: 0;
+      @include flex(column, flex-start, flex-start);
+      background-color: $accent-color;
+      color: $white-color;
+      padding: to-rem(50) to-rem(16) to-rem(40);
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(to-rem(-12));
+      transition:
+        opacity $transition-duration ease,
+        transform $transition-duration ease,
+        visibility $transition-duration ease;
+      z-index: 99;
+
+      &.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  &__burger {
+    display: none;
+
+    @include respond-to("tablet") {
+      position: relative;
+      z-index: 100;
+      display: block;
+      width: to-rem(24);
+      height: to-rem(24);
+      padding: 0;
+      border: none;
+      background-color: transparent;
+      cursor: pointer;
+
+      span {
+        position: absolute;
+        right: 0;
+        width: 100%;
+        height: to-rem(2);
+        border-radius: to-rem(2);
+        background-color: $white-color;
+        transition:
+          transform $transition-duration ease-in-out,
+          opacity $transition-duration ease-in-out,
+          width $transition-duration ease-in-out;
+        transform-origin: center;
+
+        &:nth-child(1) {
+          top: to-rem(5);
+        }
+
+        &:nth-child(2) {
+          top: to-rem(11);
+        }
+
+        &:nth-child(3) {
+          top: to-rem(17);
+          width: to-rem(12);
+        }
+      }
+
+      &.is-open {
+        span:nth-child(1) {
+          top: to-rem(11);
+          transform: rotate(45deg);
+        }
+        span:nth-child(2) {
+          opacity: 0;
+        }
+        span:nth-child(3) {
+          top: to-rem(11);
+          width: 100%;
+          transform: rotate(-45deg);
+        }
+      }
+    }
+  }
+}
+
+.nav {
+  &__list {
+    @include flex(row, space-between, center, fluid(24, 20));
+    margin-right: to-rem(49);
+
+    @include respond-to("tablet") {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: to-rem(16);
+      width: 100%;
+      margin-right: 0;
+    }
+  }
+
+  &__link {
+    font-weight: 600;
+    color: $text-color;
+    transition: color $transition-duration ease-in-out;
+
+    @include respond-to("tablet") {
+      @include flex(row, flex-start, center, to-rem(8));
+      font-weight: 400;
+      font-size: to-rem(14);
+      line-height: 1.29;
+      color: $white-color;
+
+      &::before {
+        content: "";
+        display: inline-block;
+        width: to-rem(6);
+        height: to-rem(10);
+        background-color: currentColor;
+        mask: url("../../assets/icons/arrow.svg") no-repeat center / contain;
+        -webkit-mask: url("../../assets/icons/arrow.svg") no-repeat center /
+          contain;
+      }
+    }
+
+    @include hover {
+      color: $yellow-color;
+    }
+
+    &:active,
+    &.is-active {
+      color: $yellow-color;
+      text-decoration: underline;
+      text-underline-offset: to-rem(4);
+    }
+  }
+}

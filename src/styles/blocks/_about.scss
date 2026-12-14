@@ -1,0 +1,128 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.about {
+  padding-top: fluid(100, 50);
+
+  &__container {
+    @include grid(2, fluid(120, 40), null, center);
+
+    @include respond-to("tablet") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    max-width: to-rem(480);
+    aspect-ratio: 480 / 526;
+
+    @include respond-to("tablet") {
+      order: 2;
+      margin-inline: auto;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    width: 72.9%;
+    aspect-ratio: 350 / 400;
+    border-radius: to-rem(24);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    &--back {
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    &--front {
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      box-shadow: 0 to-rem(10) to-rem(30) rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  &__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: to-rem(50);
+    height: to-rem(50);
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(253, 253, 253, 0.6);
+    cursor: pointer;
+    transition:
+      transform $transition-duration ease,
+      background-color $transition-duration ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 53%;
+      transform: translate(-50%, -50%);
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: to-rem(8) 0 to-rem(8) to-rem(13);
+      border-color: transparent transparent transparent $accent-color;
+    }
+
+    @include hover {
+      background-color: $white-color;
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+  }
+
+  &__content {
+    @include flex(column, flex-start, flex-start);
+  }
+
+  &__subtitle {
+    font-size: fluid(24, 16);
+    font-weight: 400;
+    line-height: 1.2;
+    color: $yellow-color;
+    margin-bottom: to-rem(8);
+  }
+
+  &__title {
+    font-size: fluid(32, 24);
+    font-weight: 800;
+    line-height: 1.2;
+    color: $dark-color;
+    margin-bottom: fluid(40, 24);
+  }
+
+  &__text {
+    font-size: fluid(18, 16);
+    font-weight: 400;
+    line-height: 1.5;
+    color: $dark-color;
+    margin-bottom: fluid(40, 24);
+  }
+
+  &__btn {
+    padding: to-rem(16) to-rem(36);
+    height: to-rem(52);
+    color: $white-color;
+
+    @include hover {
+      background-color: $white-color;
+      color: $accent-color;
+      outline: to-rem(1) solid $accent-color;
+    }
+  }
+}

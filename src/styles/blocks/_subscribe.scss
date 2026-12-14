@@ -1,0 +1,129 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.subscribe {
+  position: relative;
+  z-index: 10;
+  margin-bottom: to-rem(-98);
+
+  @include respond-to("tablet") {
+    margin-bottom: 0;
+    padding-bottom: fluid(60, 40);
+  }
+
+  &__box {
+    display: grid;
+    grid-template-columns: to-rem(380) 1fr;
+    align-items: center;
+    gap: fluid(64, 24);
+    padding: fluid(40, 24) fluid(100, 20);
+    border-radius: to-rem(6);
+    background-color: $white-color;
+    box-shadow: 0 0 to-rem(15) rgba(24, 18, 30, 0.12);
+
+    @include respond-to("tablet") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__subtitle {
+    display: block;
+    font-size: fluid(18, 16);
+    font-weight: 400;
+    line-height: 1.11;
+    color: $yellow-color;
+    margin-bottom: to-rem(8);
+  }
+
+  &__title {
+    font-size: fluid(26, 22);
+    font-weight: 800;
+    line-height: 1.2;
+    color: $dark-color;
+  }
+
+  &__form {
+    @include flex(column, flex-start, stretch);
+  }
+
+  &__label {
+    font-size: to-rem(16);
+    font-weight: 600;
+    line-height: 1.25;
+    color: $dark-color;
+    margin-bottom: to-rem(8);
+  }
+
+  &__controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: to-rem(16);
+    margin-bottom: to-rem(8);
+
+    @include respond-to("mobile") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    height: to-rem(44);
+    padding: to-rem(12) to-rem(16);
+    border: to-rem(1) solid transparent;
+    border-radius: to-rem(4);
+    background-color: #f3f5f4;
+    font-size: to-rem(14);
+    font-weight: 400;
+    line-height: 1.43;
+    color: $dark-color;
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+
+    &::placeholder {
+      color: $dark-color;
+      opacity: 0.7;
+    }
+
+    &:focus {
+      background-color: $white-color;
+      border-color: $accent-color;
+    }
+  }
+
+  &__btn {
+    height: to-rem(44);
+    padding: to-rem(12) to-rem(24);
+    font-size: to-rem(16);
+    color: $white-color;
+
+    @include hover {
+      background-color: $white-color;
+      color: $accent-color;
+      outline: to-rem(1) solid $accent-color;
+    }
+
+    @include respond-to("mobile") {
+      width: 100%;
+    }
+  }
+
+  &__policy {
+    font-size: to-rem(14);
+    font-weight: 600;
+    line-height: 1.29;
+    color: $dark-color;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: to-rem(2);
+      transition: color 0.2s ease;
+
+      @include hover {
+        color: $accent-color;
+      }
+    }
+  }
+}

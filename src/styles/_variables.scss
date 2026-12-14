@@ -1,0 +1,25 @@
+@use "helpers/functions" as *;
+
+// Сетка
+$container-width: 1180;
+$container-padding-x: 15;
+
+// Анимации
+$transition-duration: 0.3s;
+$transition-base: all $transition-duration ease-in-out;
+
+// Шрифты
+$font-family: "Nunito Sans", sans-serif;
+$second-family: "NEXT ART", sans-serif;
+
+// ==========================================================================
+// ЦВЕТОВАЯ ПАЛИТРА (UI-KIT) — ПРОЕКТ RUMTIBET
+// ==========================================================================
+
+$white-color: #fff;
+$black-color: #000;
+$dark-color: #18121e;
+$accent-color: #1a3e3e;
+$border-color: #e1e3e4;
+$text-color: #fdfdfd;
+$yellow-color: #f2be22;

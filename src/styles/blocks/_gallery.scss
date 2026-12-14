@@ -1,0 +1,145 @@
+@use "../helpers" as *;
+@use "../variables" as *;
+
+.gallery {
+  padding-block: fluid(80, 50) fluid(100, 50);
+
+  &__container {
+    @include flex(column, flex-start, center);
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: fluid(50, 32);
+  }
+
+  &__subtitle {
+    display: block;
+    font-size: fluid(24, 16);
+    font-weight: 400;
+    line-height: 1.2;
+    color: $yellow-color;
+    margin-bottom: to-rem(8);
+  }
+
+  &__title {
+    font-size: fluid(32, 24);
+    font-weight: 800;
+    line-height: 1.2;
+    color: $dark-color;
+  }
+
+  &__grid {
+    width: 100%;
+    @include grid(4, 20);
+    grid-auto-rows: to-rem(250);
+    margin-bottom: fluid(50, 32);
+
+    @include respond-to("tablet") {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: to-rem(220);
+    }
+
+    @include respond-to("mobile") {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: to-rem(8);
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  &__item {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    border-radius: to-rem(6);
+    overflow: hidden;
+    background-color: #f3f5f4;
+    cursor: pointer;
+
+    &:nth-child(1),
+    &:nth-child(5) {
+      grid-column: span 2;
+
+      @include respond-to("tablet") {
+        grid-column: span 1;
+      }
+    }
+
+    @include respond-to("mobile") {
+      flex: 0 0 to-rem(280);
+      height: to-rem(250);
+      scroll-snap-align: start;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-color: rgba(24, 18, 30, 0.35);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 2;
+      width: to-rem(24);
+      height: to-rem(24);
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0;
+      background: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://w3.org d='M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 21L16.65 16.65' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11 8V14' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8 11H14' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    @include hover {
+      img {
+        transform: scale(1.06);
+      }
+
+      &::before {
+        opacity: 1;
+      }
+
+      &::after {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+  }
+
+  &__btn {
+    padding: to-rem(16) to-rem(36);
+    height: to-rem(52);
+    color: $white-color;
+
+    @include hover {
+      background-color: $white-color;
+      color: $accent-color;
+      outline: to-rem(1) solid $accent-color;
+    }
+  }
+}
